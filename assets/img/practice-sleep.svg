@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Вечерняя медитация для сна">
+  <rect width="400" height="240" rx="16" fill="#233038"/>
+  <circle cx="275" cy="76" r="28" fill="#e6dcc6"/>
+  <circle cx="288" cy="70" r="25" fill="#233038"/>
+  <circle cx="110" cy="58" r="2" fill="#e6dcc6" opacity="0.8"/>
+  <circle cx="155" cy="86" r="1.5" fill="#e6dcc6" opacity="0.6"/>
+  <circle cx="215" cy="48" r="2" fill="#e6dcc6" opacity="0.7"/>
+  <circle cx="330" cy="108" r="1.5" fill="#e6dcc6" opacity="0.6"/>
+  <path d="M0 176 Q120 148 240 176 T400 168 L400 240 L0 240 Z" fill="#324650"/>
+  <path d="M0 198 Q140 184 260 202 T400 196 L400 240 L0 240 Z" fill="#182228"/>
+</svg>

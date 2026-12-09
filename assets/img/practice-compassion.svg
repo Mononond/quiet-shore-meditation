@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Практика принятия и доброжелательности">
+  <rect width="400" height="240" rx="16" fill="#efe6df"/>
+  <circle cx="200" cy="120" r="68" fill="#dfbeaa" opacity="0.45"/>
+  <path d="M200 176 C160 150 152 96 200 62 C248 96 240 150 200 176 Z" fill="#5d8373"/>
+  <line x1="200" y1="74" x2="200" y2="186" stroke="#efe6df" stroke-width="2.5"/>
+  <line x1="200" y1="112" x2="220" y2="98" stroke="#efe6df" stroke-width="2"/>
+  <line x1="200" y1="134" x2="180" y2="118" stroke="#efe6df" stroke-width="2"/>
+</svg>

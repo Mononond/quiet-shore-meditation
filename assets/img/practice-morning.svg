@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Утренняя настройка">
+  <rect width="400" height="240" rx="16" fill="#efe9dd"/>
+  <circle cx="200" cy="132" r="54" fill="#e5b887" opacity="0.85"/>
+  <circle cx="200" cy="132" r="78" fill="#e5b887" opacity="0.24"/>
+  <path d="M0 165 Q110 135 210 162 T400 155 L400 240 L0 240 Z" fill="#6f9383"/>
+  <path d="M0 192 Q150 172 280 192 T400 186 L400 240 L0 240 Z" fill="#466c5c"/>
+</svg>

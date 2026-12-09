@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Ритмичное дыхание">
+  <rect width="400" height="240" rx="16" fill="#e2ece7"/>
+  <circle cx="200" cy="120" r="82" fill="#bdd3c8" opacity="0.45"/>
+  <circle cx="200" cy="120" r="58" fill="#8fb3a3" opacity="0.55"/>
+  <circle cx="200" cy="120" r="34" fill="#4f7a68" opacity="0.85"/>
+  <rect x="148" y="68" width="104" height="104" rx="14" fill="none" stroke="#2f5244" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.6"/>
+</svg>
