@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дневник практики — Тихий Берег</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <script>
+    try {
+      var t = localStorage.getItem("tb_theme");
+      if (t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">◎</span>
+        <span>Тихий Берег</span>
+      </a>
+
+      <div class="site-header__controls">
+        <nav class="nav" data-nav aria-label="Основная навигация">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html">Главная</a></li>
+            <li><a class="nav__link" href="practices.html">Каталог практик</a></li>
+            <li><a class="nav__link" href="session.html">Таймер сессии</a></li>
+            <li><a class="nav__link nav__link--active" href="journal.html" aria-current="page">Дневник</a></li>
+            <li><a class="nav__link" href="about.html">О подходе</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Переключить тему оформления">
+          <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+          <span class="theme-toggle__label">Тёмная тема</span>
+        </button>
+
+        <button type="button" class="burger" data-burger aria-expanded="false" aria-label="Открыть меню навигации">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <h1>Дневник состояния и статистика</h1>
+        <p class="page-intro__lead">
+          Отслеживайте регулярность занятий, динамику снижения напряжения и личные заметки. Данные хранятся локально в браузере.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-box__value" data-stat-count>0</div>
+            <div class="stat-box__label">Завершённых записей</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__value" data-stat-minutes>0 мин</div>
+            <div class="stat-box__label">Суммарное время</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__value" data-stat-drop>0 б.</div>
+            <div class="stat-box__label">Среднее снижение напряжения</div>
+          </div>
+        </div>
+
+        <div class="journal-layout">
+          <section class="panel" aria-label="Добавить запись в дневник">
+            <h2>Новая запись</h2>
+            <form class="form u-mt-sm" id="journal-form" novalidate>
+              <div class="form__field">
+                <label class="form__label" for="entry-date">Дата занятия</label>
+                <input class="form__control" id="entry-date" type="date">
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="entry-practice">Название практики</label>
+                <input class="form__control" id="entry-practice" type="text" placeholder="Например: Квадратное дыхание">
+              </div>
+
+              <div class="grid grid--2">
+                <div class="form__field">
+                  <label class="form__label" for="entry-duration">Минут</label>
+                  <input class="form__control" id="entry-duration" type="number" min="1" max="180" value="10">
+                </div>
+                <div class="form__field">
+                  <label class="form__label" for="entry-mood">Состояние после</label>
+                  <select class="form__control" id="entry-mood">
+                    <option value="Спокойно">Спокойно</option>
+                    <option value="Расслабленно">Расслабленно</option>
+                    <option value="Сосредоточенно">Сосредоточенно</option>
+                    <option value="Бодро">Бодро</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid--2">
+                <div class="form__field">
+                  <label class="form__label" for="entry-before">Напряжение до (1–10)</label>
+                  <input class="form__control" id="entry-before" type="number" min="1" max="10" value="6">
+                </div>
+                <div class="form__field">
+                  <label class="form__label" for="entry-after">Напряжение после (1–10)</label>
+                  <input class="form__control" id="entry-after" type="number" min="1" max="10" value="3">
+                </div>
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="entry-note">Краткая заметка</label>
+                <textarea class="form__control" id="entry-note" rows="3" placeholder="Что заметили в ощущениях или мыслях..."></textarea>
+              </div>
+
+              <div class="form__status form__status--error u-hidden" data-journal-error></div>
+
+              <button type="submit" class="btn btn--primary">Сохранить запись</button>
+              <button type="button" class="btn btn--secondary btn--sm" data-reset-journal>Восстановить демо-записи</button>
+            </form>
+          </section>
+
+          <div>
+            <section class="panel chart-card" aria-label="График длительности практик">
+              <h2>Длительность последних сессий</h2>
+              <canvas class="chart-card__canvas u-mt-sm" id="journal-chart"></canvas>
+            </section>
+
+            <section class="entry-list" data-journal-list aria-label="История записей"></section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__title">Тихий Берег</div>
+          <p class="site-footer__text">Веб-ресурс для ежедневной практики медитации, дыхательных упражнений и отслеживания личного состояния.</p>
+        </div>
+        <div>
+          <div class="site-footer__title">Разделы</div>
+          <div class="site-footer__links">
+            <a class="site-footer__link" href="index.html">Главная</a>
+            <a class="site-footer__link" href="practices.html">Каталог практик</a>
+            <a class="site-footer__link" href="session.html">Таймер сессии</a>
+          </div>
+        </div>
+        <div>
+          <div class="site-footer__title">Инструменты</div>
+          <div class="site-footer__links">
+            <a class="site-footer__link" href="journal.html">Дневник и статистика</a>
+            <a class="site-footer__link" href="about.html">О подходе и план на 7 дней</a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>Клиентская часть интернет-ресурса «Для медитации»</span>
+        <span>Москва, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/pages/journal.js"></script>
+</body>
+</html>

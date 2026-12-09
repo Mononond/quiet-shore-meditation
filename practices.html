@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог практик — Тихий Берег</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <script>
+    try {
+      var t = localStorage.getItem("tb_theme");
+      if (t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">◎</span>
+        <span>Тихий Берег</span>
+      </a>
+
+      <div class="site-header__controls">
+        <nav class="nav" data-nav aria-label="Основная навигация">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html">Главная</a></li>
+            <li><a class="nav__link nav__link--active" href="practices.html" aria-current="page">Каталог практик</a></li>
+            <li><a class="nav__link" href="session.html">Таймер сессии</a></li>
+            <li><a class="nav__link" href="journal.html">Дневник</a></li>
+            <li><a class="nav__link" href="about.html">О подходе</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Переключить тему оформления">
+          <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+          <span class="theme-toggle__label">Тёмная тема</span>
+        </button>
+
+        <button type="button" class="burger" data-burger aria-expanded="false" aria-label="Открыть меню навигации">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <h1>Каталог практик медитации</h1>
+        <p class="page-intro__lead">
+          Подбирайте упражнения по цели, продолжительности и уровню подготовки. Понравившиеся техники можно добавить в избранное или сразу запустить в таймере.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <form class="filter-bar" onsubmit="return false;" aria-label="Фильтр практик">
+          <div class="form__field">
+            <label class="form__label" for="filter-search">Поиск по названию</label>
+            <input class="form__control" id="filter-search" type="search" placeholder="Например: дыхание, сон...">
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="filter-category">Категория</label>
+            <select class="form__control" id="filter-category">
+              <option value="all">Все категории</option>
+              <option value="Концентрация">Концентрация</option>
+              <option value="Дыхание">Дыхание</option>
+              <option value="Антистресс">Антистресс</option>
+              <option value="Сон">Сон</option>
+            </select>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="filter-duration">Длительность</label>
+            <select class="form__control" id="filter-duration">
+              <option value="all">Любая</option>
+              <option value="short">До 5 минут</option>
+              <option value="medium">6–10 минут</option>
+              <option value="long">Более 10 минут</option>
+            </select>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="filter-level">Уровень</label>
+            <select class="form__control" id="filter-level">
+              <option value="all">Любой</option>
+              <option value="Начинающим">Начинающим</option>
+              <option value="Средний">Средний</option>
+              <option value="Продвинутый">Продвинутый</option>
+            </select>
+          </div>
+
+          <div class="form__field" style="justify-content: flex-end;">
+            <label class="checkbox-row">
+              <input id="filter-favorites" type="checkbox">
+              <span>Избранные</span>
+            </label>
+            <button type="button" class="btn btn--secondary btn--sm" data-reset-filters>Сбросить</button>
+          </div>
+        </form>
+
+        <p class="u-mt-sm" style="margin-bottom: 18px;" data-catalog-count>Загрузка каталога...</p>
+
+        <div class="grid grid--3" data-catalog-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="practice-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-modal-close aria-label="Закрыть окно">×</button>
+      <span class="badge" data-modal-category>Категория</span>
+      <h2 class="u-mt-sm" id="modal-title" data-modal-title>Название практики</h2>
+      <p class="u-mt-sm" data-modal-desc></p>
+
+      <h3 class="u-mt-md">Порядок выполнения</h3>
+      <ol class="modal__list" data-modal-steps></ol>
+
+      <div data-modal-benefits style="margin-bottom: 20px;"></div>
+      <a class="btn btn--primary" href="session.html" data-modal-start>Перейти к сессии</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__title">Тихий Берег</div>
+          <p class="site-footer__text">Веб-ресурс для ежедневной практики медитации, дыхательных упражнений и отслеживания личного состояния.</p>
+        </div>
+        <div>
+          <div class="site-footer__title">Разделы</div>
+          <div class="site-footer__links">
+            <a class="site-footer__link" href="index.html">Главная</a>
+            <a class="site-footer__link" href="practices.html">Каталог практик</a>
+            <a class="site-footer__link" href="session.html">Таймер сессии</a>
+          </div>
+        </div>
+        <div>
+          <div class="site-footer__title">Инструменты</div>
+          <div class="site-footer__links">
+            <a class="site-footer__link" href="journal.html">Дневник и статистика</a>
+            <a class="site-footer__link" href="about.html">О подходе и план на 7 дней</a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>Клиентская часть интернет-ресурса «Для медитации»</span>
+        <span>Москва, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/pages/practices.js"></script>
+</body>
+</html>

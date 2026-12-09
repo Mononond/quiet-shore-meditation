@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Таймер сессии — Тихий Берег</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <script>
+    try {
+      var t = localStorage.getItem("tb_theme");
+      if (t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">◎</span>
+        <span>Тихий Берег</span>
+      </a>
+
+      <div class="site-header__controls">
+        <nav class="nav" data-nav aria-label="Основная навигация">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html">Главная</a></li>
+            <li><a class="nav__link" href="practices.html">Каталог практик</a></li>
+            <li><a class="nav__link nav__link--active" href="session.html" aria-current="page">Таймер сессии</a></li>
+            <li><a class="nav__link" href="journal.html">Дневник</a></li>
+            <li><a class="nav__link" href="about.html">О подходе</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Переключить тему оформления">
+          <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+          <span class="theme-toggle__label">Тёмная тема</span>
+        </button>
+
+        <button type="button" class="burger" data-burger aria-expanded="false" aria-label="Открыть меню навигации">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <h1>Интерактивная сессия медитации</h1>
+        <p class="page-intro__lead">
+          Настройте длительность, выберите ритм дыхания и мягкое звуковое сопровождение, синтезируемое средствами Web Audio API.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container session-layout">
+        <section class="panel breathing-guide" aria-label="Таймер и визуальный гид дыхания">
+          <div class="timer-display" data-timer-display>05:00</div>
+
+          <div class="progress-bar" aria-hidden="true">
+            <div class="progress-bar__fill" data-progress-fill></div>
+          </div>
+
+          <div class="breathing-guide__stage">
+            <div class="breathing-guide__halo" aria-hidden="true"></div>
+            <div class="breathing-guide__circle" data-breath-circle>
+              <span class="breathing-guide__phase" data-phase-label>Вдох</span>
+              <span class="breathing-guide__phase-sec" data-phase-sec>4 с</span>
+            </div>
+          </div>
+
+          <div class="session-controls">
+            <button type="button" class="btn btn--primary" data-session-start>Запустить сессию</button>
+            <button type="button" class="btn btn--secondary" data-session-reset>Сбросить</button>
+          </div>
+
+          <div class="form__status u-mt-md u-hidden" data-session-status></div>
+          <button type="button" class="btn btn--secondary btn--sm u-mt-sm u-hidden" data-save-session>
+            Сохранить результат в дневник
+          </button>
+        </section>
+
+        <aside class="panel sound-mixer" aria-label="Параметры практики и звуковой фон">
+          <div class="form__field">
+            <label class="form__label" for="session-practice">Выбранная практика</label>
+            <select class="form__control" id="session-practice">
+              <option value="">Свободная практика (ручная настройка)</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="form__label">Длительность сессии</span>
+            <div class="chip-group" data-duration-chips>
+              <button type="button" class="chip" data-duration="3">3 мин</button>
+              <button type="button" class="chip chip--active" data-duration="5">5 мин</button>
+              <button type="button" class="chip" data-duration="10">10 мин</button>
+              <button type="button" class="chip" data-duration="15">15 мин</button>
+              <button type="button" class="chip" data-duration="20">20 мин</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="form__label">Ритм дыхания</span>
+            <div class="chip-group" data-pattern-chips>
+              <button type="button" class="chip chip--active" data-pattern="4-4-6">4-4-6 (Баланс)</button>
+              <button type="button" class="chip" data-pattern="4-4-4-4">4-4-4-4 (Квадрат)</button>
+              <button type="button" class="chip" data-pattern="4-7-8">4-7-8 (Вечер)</button>
+              <button type="button" class="chip" data-pattern="5-5">5-5 (Ровное)</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="form__label">Фоновый звук</span>
+            <div class="chip-group" data-sound-chips>
+              <button type="button" class="chip chip--active" data-sound="rain">Дождь</button>
+              <button type="button" class="chip" data-sound="forest">Лесной ветер</button>
+              <button type="button" class="chip" data-sound="waves">Морские волны</button>
+              <button type="button" class="chip" data-sound="bowl">Поющая чаша</button>
+              <button type="button" class="chip" data-sound="none">Без звука</button>
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="sound-volume">Громкость фона</label>
+            <div class="range-row">
+              <input id="sound-volume" type="range" min="0" max="1" step="0.05" value="0.4">
+              <button type="button" class="btn btn--secondary btn--sm" data-sound-toggle>Включить звук</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__title">Тихий Берег</div>
+          <p class="site-footer__text">Веб-ресурс для ежедневной практики медитации, дыхательных упражнений и отслеживания личного состояния.</p>
+        </div>
+        <div>
+          <div class="site-footer__title">Разделы</div>
+          <div class="site-footer__links">
+            <a class="site-footer__link" href="index.html">Главная</a>
+            <a class="site-footer__link" href="practices.html">Каталог практик</a>
+            <a class="site-footer__link" href="session.html">Таймер сессии</a>
+          </div>
+        </div>
+        <div>
+          <div class="site-footer__title">Инструменты</div>
+          <div class="site-footer__links">
+            <a class="site-footer__link" href="journal.html">Дневник и статистика</a>
+            <a class="site-footer__link" href="about.html">О подходе и план на 7 дней</a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>Клиентская часть интернет-ресурса «Для медитации»</span>
+        <span>Москва, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/pages/session.js"></script>
+</body>
+</html>
